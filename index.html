@@ -146,31 +146,23 @@ section{padding:84px 30px}
 .arch::before{content:"";position:absolute;inset:-8px;border:1px solid var(--line);border-radius:999px 999px 3px 3px}
 .arch-in{position:absolute;inset:0;border-radius:999px 999px 2px 2px;overflow:hidden;background:linear-gradient(160deg,var(--ph-a),var(--ph-b))}
 .arch-in img{width:100%;height:100%;object-fit:cover}
-.vcols{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:20px;padding-top:28px}
-.vnames{writing-mode:vertical-rl;font-size:25px;letter-spacing:.42em;line-height:1;color:var(--ink)}
-.vnames i{font-style:normal;font-size:13px;letter-spacing:.3em;color:var(--ink-faint);margin:16px 0}
+.vcols{padding-top:28px}
+/* 이름은 글자별 세로쓰기, 하트는 두 이름 사이 정중앙 */
+.vnames{display:flex;flex-direction:column;align-items:center;gap:18px;font-size:25px;line-height:1;color:var(--ink)}
+.vnames > span{writing-mode:vertical-rl;letter-spacing:.42em;margin-bottom:-.42em} /* 마지막 글자 뒤 자간 상쇄 */
+.vnames i{font-style:normal;margin:0;width:11px;height:11px}
 
-/* 낙관 — 글씨 끝에 찍는 붉은 도장 */
-.seal{width:52px;height:52px;flex:none;overflow:visible;transform:rotate(-4deg)}
-.seal .s-bg{fill:var(--seal)}
-.seal .s-ln{fill:none;stroke:var(--seal-ink);stroke-width:.9;opacity:.75}
-.seal .s-rule{stroke:var(--seal-ink);stroke-width:.7;opacity:.6}
-.seal text{fill:var(--seal-ink);font-family:var(--num);text-anchor:middle;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
-.seal .s-y{font-size:9.5px;font-weight:500;letter-spacing:1.6px}
-.seal .s-d{font-size:19px;font-weight:500}
-
-.cover-meta{margin:44px 0 0 calc(17% - 13px);font-size:15px;line-height:2.05;color:var(--ink)}
+.cover-meta{margin:44px 0 0 17%;font-size:15px;line-height:2.05;color:var(--ink)}
 .cover-meta small{display:block;font-size:13.5px;color:var(--ink-soft)}
 
 /* 커버 등장 연출 (문이 열린 뒤 단 한 번) */
-.stage .arch, .stage .vnames, .stage .seal, .stage .cover-meta{opacity:0}
+.stage .arch, .stage .vnames, .stage .cover-meta{opacity:0}
 .go .arch{animation:archIn 1.6s .2s cubic-bezier(.2,.7,.2,1) forwards}
 .go .vnames{animation:ink 1.6s .9s cubic-bezier(.4,0,.2,1) forwards}
-.go .seal{animation:stamp .7s 2.1s cubic-bezier(.3,0,.2,1) forwards}
-.go .cover-meta{animation:fade 1.2s 2.5s forwards}
+.go .cover-meta{animation:fade 1.2s 2.2s forwards}
 @keyframes archIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes ink{from{opacity:1;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
-@keyframes stamp{0%{opacity:0;transform:scale(1.4) rotate(-4deg)}55%{opacity:1;transform:scale(.95) rotate(-4deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
+
 
 /* 사진 자리표시 */
 .ph{position:relative;background:linear-gradient(160deg,var(--ph-a),var(--ph-b))}
@@ -335,17 +327,6 @@ section{padding:84px 30px}
 </head>
 <body class="locked">
 
-<!-- 도장 질감용 필터 -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="stamp" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="t"/>
-    <feDisplacementMap in="SourceGraphic" in2="t" scale="2.2" result="d"/>
-    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="3" result="t2"/>
-    <feColorMatrix in="t2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="m"/>
-    <feComposite in="d" in2="m" operator="in"/>
-  </filter>
-</svg>
-
 <!-- 인트로 -->
 <div id="intro" role="button" tabindex="0" aria-label="청첩장 열기">
   <div class="door l"></div><div class="door r"></div>
@@ -369,16 +350,6 @@ section{padding:84px 30px}
       <div class="arch"><div class="arch-in" id="mainPhoto"></div></div>
       <div class="vcols">
         <p class="vnames"><span data-bind="groomName"></span><i aria-label="그리고"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.6A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8 2.7c0 5.7-8 10.6-8 10.6z"/></svg></i><span data-bind="brideName"></span></p>
-        <!-- 낙관: 날짜 도장 -->
-        <svg class="seal" id="seal" viewBox="0 0 56 56" role="img">
-          <g filter="url(#stamp)">
-            <rect class="s-bg" x="1" y="1" width="54" height="54" rx="4"/>
-            <rect class="s-ln" x="4.5" y="4.5" width="47" height="47" rx="2"/>
-            <text class="s-y" x="28.8" y="20" data-bind="sealYear"></text>
-            <line class="s-rule" x1="17" y1="25" x2="39" y2="25"/>
-            <text class="s-d" x="28" y="42" data-bind="sealDay"></text>
-          </g>
-        </svg>
       </div>
     </div>
     <p class="cover-meta"><span data-bind="dateKo"></span> <span data-bind="timeKo"></span><small data-bind="venueLine"></small></p>
@@ -606,8 +577,6 @@ const CONFIG = {
     dateDot: `${y}. ${m}. ${d}.`,
     dateKo: `${y}년 ${m}월 ${d}일 ${WK[wd]}요일`,
     weekKo: `${WK[wd]}요일`,
-    sealYear: String(y),
-    sealDay: `${m}·${d}`,
     timeKo,
     venueName: CONFIG.venue.name,
     venueTagline: CONFIG.venue.tagline,
@@ -615,7 +584,6 @@ const CONFIG = {
     address: CONFIG.venue.address,
   };
   $$('[data-bind]').forEach(el => { const v = binds[el.dataset.bind]; if (v != null) el.textContent = v; });
-  $('#seal').setAttribute('aria-label', `${y}년 ${m}월 ${d}일`);
   if (!CONFIG.son.enabled) $('#letter').remove();
 
   /* ---------- 달력 ---------- */
