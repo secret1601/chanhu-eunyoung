@@ -9,7 +9,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="박찬후 ♥ 최은영, 새로운 시작을 함께합니다">
 <meta property="og:description" content="2027년 1월 16일 토요일 오후 5시, 소중한 분들과 함께 새로운 시작을 나누려 합니다.">
-<meta property="og:image" content="https://secret1601.github.io/chanhu-eunyoung/main.jpg">
+<meta property="og:image" content="https://secret1601.github.io/chanhu-eunyoung/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://secret1601.github.io/chanhu-eunyoung/">
 <meta name="theme-color" content="#F1EFE9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161A19" media="(prefers-color-scheme: dark)">
@@ -505,7 +507,7 @@ const CONFIG = {
 
   // 사진: 저장소에 올린 파일 이름. 비워두면 자리표시가 보입니다.
   mainPhoto: 'main.jpg',
-  photos: [1,2,3,4,5,6].map(n => `gallery-0${n}.jpg`),
+  photos: Array.from({length: 12}, (_, i) => `gallery-${String(i+1).padStart(2,'0')}.jpg`),
   // 자리표시를 눌러 기기 사진으로 미리보기
   previewUpload: false,
 
